@@ -255,7 +255,7 @@ export async function landingApple({ request, env }) {
       iat: now(), form: text });
     return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="apple-handoff" content="${handoff}"><title>Finishing sign-in · GSS</title>
+<meta name="apple-handoff" content="${handoff}"><title>Finishing sign-in · Greenwich Premier Playbook</title>
 <link rel="stylesheet" href="/apple-finishing.css"><script src="/apple-finishing.js" defer></script></head>
 <body><main><div id="spinner" aria-hidden="true"></div>
 <h1 id="heading">Finishing sign in</h1><p id="status" role="status"></p>

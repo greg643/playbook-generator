@@ -148,7 +148,7 @@ test('responsive and keyboard contracts stay present', () => {
 test('home is an authenticated two-choice hub, not an upload surface', () => {
   const converterChoice = index.match(/<a class="choice converter"[\s\S]*?<\/a>/);
 
-  assert.match(index, /<title>GSS Playbook Editor/);
+  assert.match(index, /<title>Greenwich Premier Playbook/);
   assert.match(index, /id="appleSigninLink"/);
   assert.doesNotMatch(index, /<input[^>]+type="(?:email|password)"/);
   assert.match(index, /class="choice editor-choice" href="\/editor"/);
@@ -186,8 +186,8 @@ test('PowerPoint import naming and the allowlisted post-auth return stay consist
   assert.match(index, /const destination = postAuthDestination \|\| '\/'/);
   assert.doesNotMatch(index, /window\.location\.assign\(postAuthDestination\)/);
 
-  assert.match(converter, /<title>GSS Playbook Editor PowerPoint \(PPTX\) Import/);
-  assert.match(converter, /<h1>GSS Playbook Editor &mdash; PowerPoint \(PPTX\) Import<\/h1>/);
+  assert.match(converter, /<title>Greenwich Premier Playbook PowerPoint \(PPTX\) Import/);
+  assert.ok(converter.includes('<h1>PowerPoint (PPTX) Import</h1>'));
   assert.match(converter, /id="generateBtn" disabled>Create coach card<\/button>/);
   assert.match(converter, /href="\/pptx-guide">&#128209; PowerPoint \(PPTX\) Import Guide<\/a>/);
   assert.match(pptxGuide, /<h1>PowerPoint \(PPTX\) Import Guide<\/h1>/);
@@ -297,13 +297,29 @@ test('help navigation points to real pages and section anchors', () => {
     ['/', index], ['/help', help], ['/pptx-guide', pptxGuide], ['/editor', editor], ['/converter', converter],
   ]);
   for (const [path, html] of [['/help', help], ['/pptx-guide', pptxGuide]]) {
-    for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
+    for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
       const link = new URL(href, 'https://example.test' + path);
       if (link.origin !== 'https://example.test') continue;
       assert.ok(pages.has(link.pathname), href);
       if (link.hash) assert.ok(pages.get(link.pathname).includes('id="' + link.hash.slice(1) + '"'), href);
     }
   }
+});
+
+test('Greenwich Premier branding is shared across public and account pages', () => {
+  for (const name of ['index.html', 'editor.html', 'converter.html', 'help.html',
+    'pptx-guide.html', 'apple-welcome.html', 'apple-delete.html', 'reset-password.html']) {
+    const html = read(name);
+    assert.match(html, /<title>[^<]*Greenwich Premier/, name);
+    assert.match(html, /href="\/brand\/premier\.css"/, name);
+    assert.match(html, /src="\/brand\/gpf-mark\.svg"/, name);
+    assert.match(html, /aria-label="Greenwich Premier Playbook home"/, name);
+    assert.doesNotMatch(html, /GSS Playbook|Greenwich Sports Systems|GSS app|GSS Team/, name);
+  }
+  assert.match(read('brand/gpf-mark.svg'), /<svg/);
+  assert.match(read('brand/premier.css'), /barlow-condensed-latin-800\.ttf/);
+  assert.ok(readFileSync(new URL('../../dashboard/brand/barlow-condensed-latin-800.ttf', import.meta.url)).length > 1000);
+  assert.match(read('brand/BarlowCondensed-OFL.txt'), /SIL OPEN FONT LICENSE/);
 });
 
 test('wristband compatibility guidance is accurate and links safely', () => {
@@ -356,7 +372,7 @@ test('PPTX guidance matches the deterministic multi-page converter', () => {
   assert.match(pptxGuide, /rounded and snipped-corner rectangle variants/i);
   assert.match(pptxGuide, /does not use AI to interpret your routes/);
   assert.match(pptxGuide, /class="converter-cta" href="\/converter">Open PowerPoint \(PPTX\) Import/);
-  assert.match(pptxGuide, /href="\/">&larr; GSS Playbook Editor home/);
+  assert.match(pptxGuide, /href="\/">&larr; Greenwich Premier Playbook home/);
   assert.doesNotMatch(pptxGuide, /<script\b/i);
   assert.doesNotMatch(pptxGuide, /(?:src|href)="https?:/i);
 });

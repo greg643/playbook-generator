@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GSS Playbook Editor &mdash; Greenwich Sports Systems</title>
+  <title>Greenwich Premier Playbook &mdash; Greenwich Premier Flag Football</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: #0f1117;
-      color: #e1e4e8;
+      background: #000000;
+      color: #ffffff;
       height: 100vh;
       display: flex;
       flex-direction: column;
@@ -23,19 +23,19 @@
       align-items: center;
       gap: 1rem;
       padding: 0.65rem 1.25rem;
-      background: #161b22;
-      border-bottom: 1px solid #30363d;
+      background: #131416;
+      border-bottom: 1px solid #343639;
       flex-shrink: 0;
     }
     .topbar h1 { font-size: 1.05rem; font-weight: 600; color: #fff; }
-    .topbar .back { color: #8b949e; font-size: 0.85rem; text-decoration: none; }
+    .topbar .back { color: #a9adb1; font-size: 0.85rem; text-decoration: none; }
     .topbar .back:hover { color: #58a6ff; }
     .topbar .spacer { flex: 1; }
-    .topbar .email { color: #8b949e; font-size: 0.85rem; }
+    .topbar .email { color: #a9adb1; font-size: 0.85rem; }
     .linkbtn {
-      background: #21262d;
-      border: 1px solid #30363d;
-      color: #e1e4e8;
+      background: #1f2124;
+      border: 1px solid #343639;
+      color: #ffffff;
       border-radius: 8px;
       padding: 0.35rem 0.85rem;
       font-size: 0.85rem;
@@ -54,24 +54,24 @@
     }
     .auth-wrap.active { display: flex; }
     .card {
-      background: #161b22;
-      border: 1px solid #30363d;
+      background: #131416;
+      border: 1px solid #343639;
       border-radius: 12px;
       padding: 2rem;
       width: 100%;
       max-width: 400px;
     }
     .card h2 { font-size: 1.2rem; margin-bottom: 0.35rem; color: #fff; }
-    .auth-sub { color: #8b949e; font-size: 0.85rem; margin-bottom: 1.25rem; }
-    .field { display: block; margin-bottom: 0.9rem; font-size: 0.8rem; color: #8b949e; }
+    .auth-sub { color: #a9adb1; font-size: 0.85rem; margin-bottom: 1.25rem; }
+    .field { display: block; margin-bottom: 0.9rem; font-size: 0.8rem; color: #a9adb1; }
     .field input {
       width: 100%;
       margin-top: 0.3rem;
-      background: #0d1117;
-      border: 1px solid #30363d;
+      background: #000000;
+      border: 1px solid #343639;
       border-radius: 8px;
       padding: 0.55rem 0.7rem;
-      color: #e1e4e8;
+      color: #ffffff;
       font-size: 0.95rem;
     }
     .field input:focus { outline: none; border-color: #58a6ff; }
@@ -90,11 +90,11 @@
     }
     .btn-primary { background: #238636; color: #fff; }
     .btn-primary:hover { background: #2ea043; }
-    .btn-primary:disabled { background: #21262d; color: #484f58; cursor: not-allowed; }
+    .btn-primary:disabled { background: #1f2124; color: #484f58; cursor: not-allowed; }
     .btn-secondary {
-      background: #21262d;
-      color: #e1e4e8;
-      border: 1px solid #30363d;
+      background: #1f2124;
+      color: #ffffff;
+      border: 1px solid #343639;
       margin-top: 0.6rem;
     }
     .btn-secondary:hover { border-color: #58a6ff; }
@@ -117,17 +117,17 @@
     .editor.active { display: grid; grid-template-columns: 230px minmax(0, 1fr) 252px; }
 
     /* Sidebar */
-    .sidebar { border-right: 1px solid #30363d; overflow-y: auto; padding: 0.9rem 0.7rem; }
+    .sidebar { border-right: 1px solid #343639; overflow-y: auto; padding: 0.9rem 0.7rem; }
     .playbook-manager {
       min-width: 0;
       margin-bottom: 1rem;
       padding-bottom: 1rem;
-      border-bottom: 1px solid #30363d;
+      border-bottom: 1px solid #343639;
     }
     .playbook-manager label {
       display: block;
       margin: 0 0 0.4rem 0.25rem;
-      color: #8b949e;
+      color: #a9adb1;
       font-size: 0.7rem;
       font-weight: 600;
       letter-spacing: 0.08em;
@@ -137,10 +137,10 @@
       width: 100%;
       min-width: 0;
       padding: 0.48rem 0.55rem;
-      border: 1px solid #30363d;
+      border: 1px solid #343639;
       border-radius: 7px;
-      background: #0d1117;
-      color: #e1e4e8;
+      background: #000000;
+      color: #ffffff;
       font: inherit;
       font-size: 0.82rem;
     }
@@ -157,7 +157,7 @@
     .playbook-status {
       min-height: 1rem;
       margin: 0.35rem 0.25rem 0;
-      color: #8b949e;
+      color: #a9adb1;
       font-size: 0.68rem;
       line-height: 1.3;
     }
@@ -170,7 +170,7 @@
     .new-play-format legend {
       float: left;
       margin: 0 0.55rem 0 0.25rem;
-      color: #8b949e;
+      color: #a9adb1;
       font-size: 0.7rem;
       font-weight: 600;
       line-height: 1.75rem;
@@ -180,9 +180,9 @@
       display: flex;
       min-width: 0;
       overflow: hidden;
-      border: 1px solid #30363d;
+      border: 1px solid #343639;
       border-radius: 7px;
-      background: #0d1117;
+      background: #000000;
     }
     .format-options label { position: relative; flex: 1; cursor: pointer; }
     .format-options input {
@@ -195,12 +195,12 @@
     .format-options span {
       display: block;
       padding: 0.32rem 0.45rem;
-      color: #8b949e;
+      color: #a9adb1;
       font-size: 0.72rem;
       font-weight: 700;
       text-align: center;
     }
-    .format-options label + label span { border-left: 1px solid #30363d; }
+    .format-options label + label span { border-left: 1px solid #343639; }
     .format-options input:checked + span { background: #1f6feb; color: #fff; }
     .format-options input:focus-visible + span {
       position: relative;
@@ -212,7 +212,7 @@
       display: block;
       clear: both;
       padding: 0.35rem 0.25rem 0;
-      color: #8b949e;
+      color: #a9adb1;
       font-size: 0.72rem;
       line-height: 1.25;
     }
@@ -221,7 +221,7 @@
       font-size: 0.7rem;
       font-weight: 600;
       letter-spacing: 0.08em;
-      color: #8b949e;
+      color: #a9adb1;
       margin-bottom: 0.5rem;
       padding-left: 0.25rem;
     }
@@ -234,7 +234,7 @@
       cursor: pointer;
       border: 1px solid transparent;
     }
-    .play-row:hover { background: #161b22; }
+    .play-row:hover { background: #131416; }
     .play-row:focus-within { outline: 2px solid #58a6ff; outline-offset: -2px; }
     .play-row.active { background: rgba(88, 166, 255, 0.1); border-color: rgba(88, 166, 255, 0.4); }
     .inc-check {
@@ -254,8 +254,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #21262d;
-      border: 1px solid #30363d;
+      background: #1f2124;
+      border: 1px solid #343639;
       border-radius: 6px;
       font-size: 0.72rem;
       font-weight: 700;
@@ -263,9 +263,9 @@
     .format-badge {
       flex-shrink: 0;
       padding: 0.12rem 0.28rem;
-      border: 1px solid #30363d;
+      border: 1px solid #343639;
       border-radius: 999px;
-      color: #8b949e;
+      color: #a9adb1;
       font-size: 0.56rem;
       font-weight: 700;
       letter-spacing: 0.02em;
@@ -290,14 +290,14 @@
     .icon-btn {
       background: none;
       border: none;
-      color: #8b949e;
+      color: #a9adb1;
       cursor: pointer;
       font-size: 0.78rem;
       line-height: 1;
       padding: 3px 4px;
       border-radius: 4px;
     }
-    .icon-btn:hover { color: #e1e4e8; background: #21262d; }
+    .icon-btn:hover { color: #ffffff; background: #1f2124; }
     .icon-btn:disabled { opacity: 0.3; cursor: default; }
     .add-btn {
       display: block;
@@ -305,9 +305,9 @@
       margin-top: 0.4rem;
       padding: 0.4rem;
       background: none;
-      border: 1px dashed #30363d;
+      border: 1px dashed #343639;
       border-radius: 8px;
-      color: #8b949e;
+      color: #a9adb1;
       font-size: 0.8rem;
       cursor: pointer;
     }
@@ -335,7 +335,7 @@
       border-radius: 2px;
       touch-action: none;
     }
-    .canvas-hint { color: #8b949e; font-size: 0.78rem; text-align: center; min-height: 1em; }
+    .canvas-hint { color: #a9adb1; font-size: 0.78rem; text-align: center; min-height: 1em; }
 
     .draw-actions {
       /* Overlaid on the canvas so its appearance never shifts the SVG mid-draw */
@@ -343,14 +343,14 @@
       z-index: 5;
       display: flex; align-items: center; gap: 0.6rem; justify-content: center;
       padding: 0.45rem 0.75rem;
-      background: rgba(22, 27, 34, 0.92); border: 1px solid #30363d; border-radius: 8px;
+      background: rgba(22, 27, 34, 0.92); border: 1px solid #343639; border-radius: 8px;
       box-shadow: 0 4px 14px rgba(0,0,0,0.45);
     }
     .draw-actions-label { color: #58a6ff; font-size: 0.82rem; font-weight: 600; }
     .draw-btn {
       display: inline-flex; align-items: center; gap: 0.35rem;
-      padding: 0.3rem 0.65rem; border-radius: 6px; border: 1px solid #30363d;
-      background: #21262d; color: #e1e4e8; font-size: 0.8rem; cursor: pointer;
+      padding: 0.3rem 0.65rem; border-radius: 6px; border: 1px solid #343639;
+      background: #1f2124; color: #ffffff; font-size: 0.8rem; cursor: pointer;
     }
     .draw-btn:hover { border-color: #58a6ff; }
     .draw-btn-finish { background: #238636; border-color: #238636; color: #fff; }
@@ -360,7 +360,7 @@
       background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
     }
     .empty-hint {
-      color: #8b949e;
+      color: #a9adb1;
       font-size: 0.9rem;
       text-align: center;
       max-width: 380px;
@@ -368,33 +368,33 @@
     }
 
     /* Right toolbar */
-    .toolbar { border-left: 1px solid #30363d; overflow-y: auto; padding: 0.9rem; }
+    .toolbar { border-left: 1px solid #343639; overflow-y: auto; padding: 0.9rem; }
     .tb-label {
       font-size: 0.68rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #8b949e;
+      color: #a9adb1;
       margin: 1.1rem 0 0.4rem;
     }
     .toolbar .tb-label:first-child { margin-top: 0; }
     #playName {
       width: 100%;
-      background: #0d1117;
-      border: 1px solid #30363d;
+      background: #000000;
+      border: 1px solid #343639;
       border-radius: 8px;
       padding: 0.5rem 0.65rem;
-      color: #e1e4e8;
+      color: #ffffff;
       font-size: 0.9rem;
     }
     #playName:focus { outline: none; border-color: #58a6ff; }
     .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; }
     .tool-btn {
       padding: 0.45rem 0.25rem;
-      background: #21262d;
-      border: 1px solid #30363d;
+      background: #1f2124;
+      border: 1px solid #343639;
       border-radius: 8px;
-      color: #e1e4e8;
+      color: #ffffff;
       font-size: 0.78rem;
       cursor: pointer;
     }
@@ -406,26 +406,26 @@
       width: 26px;
       height: 26px;
       border-radius: 50%;
-      border: 2px solid #30363d;
+      border: 2px solid #343639;
       cursor: pointer;
       padding: 0;
     }
     .swatch.active { border-color: #fff; box-shadow: 0 0 0 2px #58a6ff; }
-    .seg { display: flex; border: 1px solid #30363d; border-radius: 8px; overflow: hidden; margin-top: 0.35rem; }
+    .seg { display: flex; border: 1px solid #343639; border-radius: 8px; overflow: hidden; margin-top: 0.35rem; }
     .seg button {
       flex: 1;
-      background: #21262d;
+      background: #1f2124;
       border: none;
-      color: #8b949e;
+      color: #a9adb1;
       padding: 0.35rem 0.2rem;
       font-size: 0.72rem;
       cursor: pointer;
     }
-    .seg button + button { border-left: 1px solid #30363d; }
+    .seg button + button { border-left: 1px solid #343639; }
     .seg button.active { background: rgba(88, 166, 255, 0.15); color: #58a6ff; }
     .save-row { display: flex; align-items: center; gap: 0.6rem; }
     .save-row .btn { width: auto; margin-top: 0; padding: 0.45rem 1.1rem; font-size: 0.85rem; }
-    #saveIndicator { font-size: 0.75rem; color: #8b949e; }
+    #saveIndicator { font-size: 0.75rem; color: #a9adb1; }
     #saveIndicator.saved { color: #2ea043; }
     #saveIndicator.unsaved { color: #d29922; }
     .gen-checks { display: flex; flex-direction: column; gap: 0.35rem; }
@@ -443,7 +443,7 @@
     .progress-section { margin-top: 1rem; display: none; }
     .progress-section.active { display: block; }
     .progress-bar-container {
-      background: #21262d;
+      background: #1f2124;
       border-radius: 6px;
       overflow: hidden;
       height: 8px;
@@ -465,7 +465,7 @@
       50% { margin-left: 70%; }
       100% { margin-left: 0; }
     }
-    .status-text { color: #8b949e; font-size: 0.85rem; text-align: center; }
+    .status-text { color: #a9adb1; font-size: 0.85rem; text-align: center; }
 
     /* Downloads (same look as index.html) */
     .downloads { margin-top: 1rem; display: none; }
@@ -477,16 +477,16 @@
       align-items: center;
       gap: 0.5rem;
       padding: 0.6rem 0.75rem;
-      background: #21262d;
-      border: 1px solid #30363d;
+      background: #1f2124;
+      border: 1px solid #343639;
       border-radius: 8px;
-      color: #e1e4e8;
+      color: #ffffff;
       text-decoration: none;
       font-size: 0.82rem;
       font-weight: 500;
       transition: border-color 0.2s, background 0.2s;
     }
-    .dl-btn:hover { border-color: #58a6ff; background: #161b22; }
+    .dl-btn:hover { border-color: #58a6ff; background: #131416; }
     .dl-btn .dl-icon { font-size: 1.1rem; }
     .reset-link { display: none; margin-top: 0.75rem; text-align: center; }
     .reset-link.active { display: block; }
@@ -510,28 +510,28 @@
     }
     .modal-overlay.active { display: flex; }
     .modal {
-      background: #161b22;
-      border: 1px solid #30363d;
+      background: #131416;
+      border: 1px solid #343639;
       border-radius: 12px;
       padding: 1.25rem;
       width: 100%;
       max-width: 340px;
     }
     .modal h3 { font-size: 0.95rem; color: #fff; margin-bottom: 0.6rem; }
-    .modal p { font-size: 0.85rem; color: #8b949e; margin-bottom: 0.6rem; word-break: break-word; }
+    .modal p { font-size: 0.85rem; color: #a9adb1; margin-bottom: 0.6rem; word-break: break-word; }
     .modal input, .modal textarea {
       width: 100%;
-      background: #0d1117;
-      border: 1px solid #30363d;
+      background: #000000;
+      border: 1px solid #343639;
       border-radius: 8px;
       padding: 0.5rem 0.65rem;
-      color: #e1e4e8;
+      color: #ffffff;
       font-size: 0.9rem;
       font-family: inherit;
       resize: vertical;
     }
     .modal input:focus, .modal textarea:focus { outline: none; border-color: #58a6ff; }
-    .modal .input-hint { font-size: 0.72rem; color: #8b949e; margin-top: 0.3rem; }
+    .modal .input-hint { font-size: 0.72rem; color: #a9adb1; margin-top: 0.3rem; }
     .modal .playbook-name-label {
       display: block;
       margin: 0.2rem 0 0.35rem;
@@ -565,7 +565,7 @@
       cursor: pointer;
       border: 1px solid transparent;
     }
-    .mbtn-cancel { background: #21262d; color: #e1e4e8; border-color: #30363d !important; }
+    .mbtn-cancel { background: #1f2124; color: #ffffff; border-color: #343639 !important; }
     .mbtn-cancel:hover { border-color: #58a6ff !important; }
     .mbtn-confirm { background: #238636; color: #fff; }
     .mbtn-confirm:hover { background: #2ea043; }
@@ -573,10 +573,10 @@
       flex-wrap: wrap; max-width: 980px; margin: 0 auto; padding: 1rem; }
     .splash-pitch { max-width: 460px; }
     .splash-title { font-size: 2rem; line-height: 1.15; margin: 0 0 0.6rem; color: #fff; }
-    .splash-sub { color: #8b949e; margin: 0 0 1rem; }
+    .splash-sub { color: #a9adb1; margin: 0 0 1rem; }
     .splash-points { list-style: none; padding: 0; margin: 0 0 1.2rem; }
     .splash-points li { margin: 0.45rem 0; font-size: 0.92rem; }
-    .splash-sample { max-width: 360px; border: 1px solid #30363d; border-radius: 10px;
+    .splash-sample { max-width: 360px; border: 1px solid #343639; border-radius: 10px;
       overflow: hidden; background: #fff; }
     .splash-sample svg { display: block; width: 100%; height: auto; }
     .splash-help { margin-top: 0.8rem; font-size: 0.88rem; }
@@ -586,7 +586,7 @@
     #authCard { flex: 0 0 340px; }
     .backup-row { display: flex; gap: 0.4rem; margin-top: 0.5rem; }
     .backup-row .add-btn { flex: 1; }
-    .tb-sub { color: #8b949e; font-size: 0.62rem; text-transform: uppercase;
+    .tb-sub { color: #a9adb1; font-size: 0.62rem; text-transform: uppercase;
       letter-spacing: 0.08em; margin: 0.45rem 0 0.15rem; }
     .side-btn-row { display: flex; gap: 0.4rem; }
     .side-btn-row .add-btn { flex: 1; }
@@ -623,14 +623,14 @@
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 1rem;
         border-right: 0;
-        border-bottom: 1px solid #30363d;
+        border-bottom: 1px solid #343639;
         overflow: visible;
       }
       .playbook-manager, .new-play-format { grid-column: 1 / -1; margin-bottom: 0; }
       .side-section + .side-section { margin-top: 0; }
       .canvas-col { min-height: 56vh; padding: 0.75rem; overflow: visible; }
       #canvas { max-height: 72vh; }
-      .toolbar { border-left: 0; border-top: 1px solid #30363d; overflow: visible; }
+      .toolbar { border-left: 0; border-top: 1px solid #343639; overflow: visible; }
       .modal-overlay { padding: 0.75rem; }
     }
 
@@ -649,11 +649,11 @@
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
     }
     .publish-dialog { width: min(510px, calc(100vw - 2rem)); max-height: 90vh; margin: auto;
-      padding: 1.5rem; border: 1px solid #484f58; border-radius: 14px; background: #161b22; color: #e6edf3; }
+      padding: 1.5rem; border: 1px solid #484f58; border-radius: 14px; background: #131416; color: #ffffff; }
     .publish-dialog::backdrop { background: #000a; }
     .publish-dialog p { margin: .65rem 0 1rem; color: #aeb8c4; line-height: 1.5; }
     .publish-dialog select { display: block; width: 100%; min-height: 44px; margin: .5rem 0 1rem;
-      background: #0d1117; color: #e6edf3; border: 1px solid #484f58; border-radius: 8px; padding: .65rem; font: inherit; }
+      background: #000000; color: #ffffff; border: 1px solid #484f58; border-radius: 8px; padding: .65rem; font: inherit; }
     .publish-choice { display: flex; align-items: center; gap: .75rem; min-height: 48px; cursor: pointer; }
     .publish-choice input { width: 20px; height: 20px; accent-color: #2ea043; flex-shrink: 0; }
     .publish-actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.25rem; }
@@ -663,15 +663,17 @@
     #publishReauth[hidden] { display: none; }
     #publishConfirm:not(:disabled) { background: #238636; }
   </style>
+<link rel="icon" type="image/svg+xml" href="/brand/gpf-mark.svg">
+<link rel="stylesheet" href="/brand/premier.css">
 </head>
 <body>
 
   <div class="topbar">
-    <h1>GSS Playbook Editor</h1>
+    <h1 class="gp-editor-title"><a class="gp-brand" href="/" aria-label="Greenwich Premier Playbook home"><img src="/brand/gpf-mark.svg" width="40" height="40" alt=""><span class="gp-wordmark">Greenwich Premier<span>Playbook</span></span></a></h1>
     <a class="back" href="/">&larr; Home</a>
     <div class="spacer"></div>
     <button class="linkbtn" id="coachCardShortcut" type="button" hidden>Create coach card</button>
-    <button class="linkbtn" id="publishAppShortcut" type="button" hidden>Make available in GSS app</button>
+    <button class="linkbtn" id="publishAppShortcut" type="button" hidden>Make available in the app</button>
     <a class="back" href="/help" target="_blank" rel="noopener">Help</a>
     <span class="email" id="userEmail"></span>
     <button class="linkbtn" id="accountBtn" style="display:none">Account</button>
@@ -682,7 +684,7 @@
     <div class="splash">
       <div class="splash-pitch">
         <h2 class="splash-title">Draw your plays.<br>Print your game day.</h2>
-        <p class="splash-sub">GSS Playbook Editor by Greenwich Sports Systems is built for 5v5 and 6v6 flag football &mdash; design plays in the
+        <p class="splash-sub">Greenwich Premier Playbook is built for 5v5 and 6v6 flag football &mdash; design plays in the
           browser, then print coach cards and cut-out wristband inserts.</p>
         <ul class="splash-points">
           <li>&#9989; Drag the player symbols into position, then draw routes</li>
@@ -831,7 +833,7 @@
       <p id="coachLayoutHelp" style="font-size:.85rem;color:#aeb8c4;line-height:1.5">Fewer plays per page means larger drawings. Unused spaces stay blank; extra plays continue on another page. These choices do not change wristband sizes.</p>
       <button class="btn btn-secondary" id="previewCoachBtn" type="button" style="margin-bottom:.5rem" disabled>Preview coach card</button>
       <button class="btn btn-primary" id="generateBtn">Create coach card</button>
-      <button class="btn btn-secondary" id="publishAppBtn" type="button" style="margin-top:.6rem" disabled>Make available in GSS app</button>
+      <button class="btn btn-secondary" id="publishAppBtn" type="button" style="margin-top:.6rem" disabled>Make available in the app</button>
       <p id="publicationNotice" role="status" aria-live="polite" hidden></p>
       <p style="font-size:.85rem;color:#aeb8c4;line-height:1.5">Download the PDF when it is ready. Print on US Letter paper at 100% or Actual size. For wristbands, laminate before cutting. <a href="/help#printing">Printing help</a></p>
 
@@ -871,7 +873,7 @@
   </dialog>
 
   <dialog id="publishDialog" class="publish-dialog" aria-labelledby="publishTitle" aria-describedby="publishSummary">
-    <h2 id="publishTitle" tabindex="-1" autofocus>Make available in GSS app</h2>
+    <h2 id="publishTitle" tabindex="-1" autofocus>Make available in the app</h2>
     <p id="publishSummary"></p>
     <label for="publishTeam">Choose your Team</label>
     <select id="publishTeam" disabled><option value="">Loading your Teams…</option></select>
@@ -3617,7 +3619,7 @@ function startPolling(jobId, epoch) {
     const elapsed = Math.floor((Date.now() - startedAt) / 1000);
     if (Date.now() - startedAt >= POLL_TIMEOUT_MS) {
       failGeneration(epoch, generationPublication
-        ? 'Publication is taking longer than expected. Check the Team’s Playbook in GSS before publishing again.'
+        ? 'Publication is taking longer than expected. Check the Team’s Playbook in the app before publishing again.'
         : 'Processing took too long. Please try again; if this keeps happening, use a smaller playbook.');
       return;
     }
@@ -3658,7 +3660,7 @@ function startPolling(jobId, epoch) {
         progressSection.classList.remove('active');
         showDownloads(jobId, data.files);
         if (result === 'published') {
-          $('publicationNotice').textContent = 'Available in GSS → My Teams → ' + publication.teamName + ' → Playbook' +
+          $('publicationNotice').textContent = 'Available in Greenwich Premier → My Teams → ' + publication.teamName + ' → Playbook' +
             (publication.coachesOnly ? ' · Coaches only' : ' · Everyone on the Team');
           $('publicationNotice').hidden = false;
           $('publicationNotice').scrollIntoView({ block: 'nearest' });
@@ -3764,7 +3766,7 @@ async function loadPublicationTeams(continuation = null) {
     if (publishTeams.size === 1 && !$('publishTeam').value) $('publishTeam').value = publishTeams.keys().next().value;
     $('publishTeamStatus').textContent = publishTeams.size
       ? 'Only Teams you manage are shown.'
-      : publishNext ? 'No managed Teams on this page. Load more Teams to continue.' : 'You do not manage a GSS Team yet. You can still create and print coach cards.';
+      : publishNext ? 'No managed Teams on this page. Load more Teams to continue.' : 'You do not manage a Greenwich Premier Team yet. You can still create and print coach cards.';
     $('publishMoreTeams').hidden = !publishNext;
   } catch (error) {
     if (!publicationDialogCurrent(epoch)) return;
@@ -4606,7 +4608,7 @@ $('accountBtn').addEventListener('click', async () => {
   } else if (choice === 'delete') {
     const pw = await showModal({
       title: 'Delete account',
-      message: 'This permanently deletes your Playbook Editor account and all its playbooks. Your GSS app account stays separate. Type DELETE to confirm. You must have signed in with Apple in the last 10 minutes.',
+      message: 'This permanently deletes your Playbook Editor account and all its playbooks. Your Greenwich Premier app account stays separate. Type DELETE to confirm. You must have signed in with Apple in the last 10 minutes.',
       withInput: true,
       inputType: 'text',
       confirmLabel: 'Delete forever',

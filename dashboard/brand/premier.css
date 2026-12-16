@@ -1,0 +1,84 @@
+/* Greenwich Premier appearance only. Account IDs, drawings and PDF geometry
+   keep their existing contracts. Tokens match the app's December 12 GPF set. */
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("/brand/barlow-condensed-latin-800.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --gp-accent: #74cf24;
+  --gp-pressed: #68b920;
+  --gp-ink: #0b2414;
+  --bg: #000;
+  --panel: #131416;
+  --panel-strong: #1f2124;
+  --border: #343639;
+  --text: #fff;
+  --muted: #a9adb1;
+  --blue: #fff;
+  --green: var(--gp-accent);
+  --green-hover: var(--gp-pressed);
+}
+.gp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-align: left;
+  text-decoration: none;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.gp-brand img { display: block; flex: 0 0 40px; border-radius: 9px; }
+.gp-wordmark {
+  display: block;
+  font: 800 23px/1 "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+}
+.gp-wordmark > span { display: block; color: var(--gp-accent); }
+.gp-editor-title { margin: 0; }
+body > .gp-brand, main > .gp-brand, .page-header > .gp-brand { margin-bottom: 1.25rem; }
+.topbar { gap: .75rem; }
+body a:not(.btn):not(.converter-cta):not(.gp-brand):not(.choice):not(.pill) { color: #fff; }
+body a:not(.gp-brand):not(.choice):hover { text-decoration: underline; text-underline-offset: 3px; }
+body a:focus-visible, body button:focus-visible, body input:focus-visible,
+body select:focus-visible, body summary:focus-visible {
+  outline: 2px solid var(--gp-accent);
+  outline-offset: 3px;
+}
+body .btn-primary:not(:disabled), body #publishConfirm:not(:disabled),
+body .converter-cta, body #create:not(:disabled) {
+  background: var(--gp-accent);
+  border-color: var(--gp-accent);
+  color: var(--gp-ink);
+}
+body .btn-primary:not(:disabled):hover, body #publishConfirm:not(:disabled):hover,
+body .converter-cta:hover, body #create:not(:disabled):hover { background: var(--gp-pressed); }
+body .eyebrow { color: var(--gp-accent); }
+body .choice:hover, body .choice.converter:hover { border-color: var(--gp-accent); }
+body .choice-action, body .converter .choice-action { color: #fff; }
+.auth-copy h1, .hub h1, .splash-title {
+  font-family: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.auth-copy h1 { font-size: clamp(3rem, 6vw, 4.5rem); line-height: .98; }
+@media (max-width: 1200px) {
+  .topbar { flex-wrap: wrap; }
+  .topbar .email { max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width: 620px) {
+  .gp-wordmark { font-size: 20px; }
+  .gp-brand img { width: 36px; height: 36px; flex-basis: 36px; }
+  .topbar { padding: .65rem .75rem; }
+  .topbar .linkbtn { font-size: .8rem; padding: .4rem .6rem; }
+}
+@media print {
+  :root { --bg: #fff; --text: #111; --muted: #333; --blue: #111; }
+  .gp-brand { color: #111; }
+  .gp-wordmark > span { color: #14532d; }
+  body a:not(.btn):not(.converter-cta):not(.gp-brand):not(.choice):not(.pill) { color: #111; }
+}

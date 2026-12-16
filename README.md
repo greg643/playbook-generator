@@ -1,11 +1,11 @@
-# GSS Playbook Editor
+# Greenwich Premier Playbook
 
-Greenwich Sports Systems web app for drawing flag football plays or converting a PowerPoint playbook (`.pptx`) into printable coach cards and wristband PDFs.
+Greenwich Premier web app for drawing flag football plays or converting a PowerPoint playbook (`.pptx`) into printable coach cards and wristband PDFs.
 
 ## Web routes
 
-- `/` — account sign-in and the two-choice GSS Playbook Editor home
-- `/editor` — GSS Playbook Editor for 5v5 and 6v6 plays
+- `/` — account sign-in and the two-choice Greenwich Premier Playbook home
+- `/editor` — Playbook Editor for 5v5 and 6v6 plays
 - `/pptx-guide` — public PowerPoint (PPTX) Import Guide with non-proprietary deck examples
 - `/converter` — signed-in PowerPoint (PPTX) Import screen
 - `/reset-password` — notice that email/password recovery has been retired
@@ -22,6 +22,49 @@ account, and job results are owner-checked.
 - **Defense Coach Card** — Full-page grid of up to 6 defensive formations per page
 - **Offense Wristband** — Cut-and-laminate cards, automatically paginated every 8 plays
 - **Defense Wristband** — Cut-and-laminate defense reference cards
+
+## Greenwich Premier brand and planned address
+
+The website uses **Greenwich Premier Playbook**. The GPF logo, self-hosted Barlow
+Condensed heading font, and black/lime palette in `dashboard/brand/` match the
+app's December 12, 2026 visual system (`brand-gpf.json`, `gpf-header-tile.svg`,
+and `barlow-condensed-latin-800.ttf`). The font's SIL license is included.
+These are presentation assets only: account IDs, Apple identifiers, storage,
+Team API contracts, play drawings, and PDF geometry are not renamed or migrated.
+
+Greg approved **https://playbook.greenwichpremierflagfootball.org** as the future
+website address. This branding change does **not** activate that hostname.
+The existing `https://playbook-generator.pages.dev` address remains in use.
+Greg owns the production deploy and domain cutover.
+
+Before moving the website:
+
+1. Add the subdomain to the existing Cloudflare Pages project's **Custom domains**
+   and complete DNS/TLS activation. Register it in Pages before adding a CNAME;
+   use the existing project and account/job bucket bindings, not a new deployment
+   with empty storage.
+2. In the existing Apple web Services ID (`com.greenwichsports.gss.web`), add
+   `playbook.greenwichpremierflagfootball.org` and the exact return URL
+   `https://playbook.greenwichpremierflagfootball.org/api/auth/apple/callback`.
+   Retain the old return URL and the existing app association/keys. Do not create
+   a different Services ID: coaches must retain the same Apple account mapping.
+3. Schedule the cutover: set Pages `PUBLIC_ORIGIN` to the new HTTPS origin (no
+   path or trailing slash), deploy, and update the renderer's GitHub Actions
+   variable `PLAYBOOK_PUBLIC_ORIGIN` to match. Apple sign-in currently permits
+   **one exact origin**; the old hostname will no longer start sign-in after this
+   switch. Existing cookies are hostname-specific, so coaches sign in again on
+   the new address; their saved books remain in the same account bucket.
+4. Verify real Apple sign-in, existing books, new-account setup, save/reload,
+   coach/wristband PDF generation, and Team snapshot publication on the new host.
+   If anything fails, restore both origin variables and the previous deployment.
+5. Only after those checks, redirect old browser entry pages to the new website.
+   **Do not redirect `/api/*`**: native clients still use the documented Pages
+   origin, and renderer callbacks do not follow redirects. Keep the old host's
+   read routes and in-flight callbacks operational. Coordinate any future API
+   origin change with the app team; the shared route contract stays unchanged.
+
+Setup references: [Cloudflare Pages custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/)
+and [Apple web sign-in configuration](https://developer.apple.com/help/account/capabilities/configure-sign-in-with-apple-for-the-web/).
 
 ## Architecture
 
