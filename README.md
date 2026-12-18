@@ -37,6 +37,26 @@ website address. This branding change does **not** activate that hostname.
 The existing `https://playbook-generator.pages.dev` address remains in use.
 Greg owns the production deploy and domain cutover.
 
+### Cutover progress — December 17, 2026
+
+- Greg authorized deployment and domain setup. Branding revision `b21f00e` is live
+  on the existing Pages address (deployment `9534cb07-9e57-48a7-85e3-3138f27a49a4`).
+  [CI](https://github.com/greg643/playbook-generator/actions/runs/50226792840)
+  and [deployment](https://github.com/greg643/playbook-generator/actions/runs/50226792610)
+  passed. The production page serves the new brand and `/api/auth/config` returns
+  `apple: true` on the existing host; this is not a new end-to-end Apple login test.
+- The new subdomain is registered with the same Pages project, currently **pending**.
+  The league zone is active in the same Cloudflare account. The available CLI
+  credential cannot access DNS records (HTTP 403); DNS completion requires the
+  Cloudflare dashboard or appropriately scoped DNS access.
+- Needed DNS: CNAME `playbook` → `playbook-generator.pages.dev`, using the Pages
+  custom-domain setup screen. Do not modify the league apex or existing records.
+- Apple registration for the new domain/return URL is **not yet verified**.
+  `PUBLIC_ORIGIN` and `PLAYBOOK_PUBLIC_ORIGIN` remain on the working Pages origin.
+  No browser redirects or native API changes have been applied. Account, auth-state,
+  and isolated job buckets are unchanged. Resume steps 1–5 below after DNS and
+  Apple setup; do not announce the new address as ready until acceptance passes.
+
 Before moving the website:
 
 1. Add the subdomain to the existing Cloudflare Pages project's **Custom domains**
