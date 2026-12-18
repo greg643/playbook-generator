@@ -148,7 +148,7 @@ test('responsive and keyboard contracts stay present', () => {
 test('home is an authenticated two-choice hub, not an upload surface', () => {
   const converterChoice = index.match(/<a class="choice converter"[\s\S]*?<\/a>/);
 
-  assert.match(index, /<title>Greenwich Premier Playbook/);
+  assert.match(index, /<title>Greenwich Premier Flag Football Playbook/);
   assert.match(index, /id="appleSigninLink"/);
   assert.doesNotMatch(index, /<input[^>]+type="(?:email|password)"/);
   assert.match(index, /class="choice editor-choice" href="\/editor"/);
@@ -186,7 +186,7 @@ test('PowerPoint import naming and the allowlisted post-auth return stay consist
   assert.match(index, /const destination = postAuthDestination \|\| '\/'/);
   assert.doesNotMatch(index, /window\.location\.assign\(postAuthDestination\)/);
 
-  assert.match(converter, /<title>Greenwich Premier Playbook PowerPoint \(PPTX\) Import/);
+  assert.match(converter, /<title>Greenwich Premier Flag Football Playbook PowerPoint \(PPTX\) Import/);
   assert.ok(converter.includes('<h1>PowerPoint (PPTX) Import</h1>'));
   assert.match(converter, /id="generateBtn" disabled>Create coach card<\/button>/);
   assert.match(converter, /href="\/pptx-guide">&#128209; PowerPoint \(PPTX\) Import Guide<\/a>/);
@@ -313,7 +313,7 @@ test('Greenwich Premier branding is shared across public and account pages', () 
     assert.match(html, /<title>[^<]*Greenwich Premier/, name);
     assert.match(html, /href="\/brand\/premier\.css"/, name);
     assert.match(html, /src="\/brand\/gpf-mark\.svg"/, name);
-    assert.match(html, /aria-label="Greenwich Premier Playbook home"/, name);
+    assert.match(html, /aria-label="Greenwich Premier Flag Football Playbook home"/, name);
     assert.doesNotMatch(html, /GSS Playbook|Greenwich Sports Systems|GSS app|GSS Team/, name);
   }
   assert.match(read('brand/gpf-mark.svg'), /<svg/);
@@ -372,7 +372,7 @@ test('PPTX guidance matches the deterministic multi-page converter', () => {
   assert.match(pptxGuide, /rounded and snipped-corner rectangle variants/i);
   assert.match(pptxGuide, /does not use AI to interpret your routes/);
   assert.match(pptxGuide, /class="converter-cta" href="\/converter">Open PowerPoint \(PPTX\) Import/);
-  assert.match(pptxGuide, /href="\/">&larr; Greenwich Premier Playbook home/);
+  assert.match(pptxGuide, /href="\/">&larr; Greenwich Premier Flag Football Playbook home/);
   assert.doesNotMatch(pptxGuide, /<script\b/i);
   assert.doesNotMatch(pptxGuide, /(?:src|href)="https?:/i);
 });

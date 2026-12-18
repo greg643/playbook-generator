@@ -1,10 +1,10 @@
-# Greenwich Premier Playbook
+# Greenwich Premier Flag Football Playbook
 
 Greenwich Premier web app for drawing flag football plays or converting a PowerPoint playbook (`.pptx`) into printable coach cards and wristband PDFs.
 
 ## Web routes
 
-- `/` — account sign-in and the two-choice Greenwich Premier Playbook home
+- `/` — account sign-in and the two-choice Greenwich Premier Flag Football Playbook home
 - `/editor` — Playbook Editor for 5v5 and 6v6 plays
 - `/pptx-guide` — public PowerPoint (PPTX) Import Guide with non-proprietary deck examples
 - `/converter` — signed-in PowerPoint (PPTX) Import screen
@@ -25,7 +25,7 @@ account, and job results are owner-checked.
 
 ## Greenwich Premier brand and planned address
 
-The website uses **Greenwich Premier Playbook**. The GPF logo, self-hosted Barlow
+The website uses **Greenwich Premier Flag Football Playbook**. The GPF logo, self-hosted Barlow
 Condensed heading font, and black/lime palette in `dashboard/brand/` match the
 app's December 12, 2026 visual system (`brand-gpf.json`, `gpf-header-tile.svg`,
 and `barlow-condensed-latin-800.ttf`). The font's SIL license is included.
