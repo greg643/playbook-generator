@@ -12,6 +12,9 @@ Origin: `https://playbook-generator.pages.dev`. Every request sends
 cookie, an Apple identity token, an account ID, or an R2 credential instead.
 Redirects must not be followed with this bearer.
 
+The website's December 2026 move to `https://playbook.greenwichpremierflagfootball.org`
+does not change this native API origin, authentication, routes, or snapshot schema.
+
 | Method/path | Success |
 | --- | --- |
 | `GET /api/app/playbooks/{teamId}` | Library JSON below, including complete manifests |
@@ -155,7 +158,7 @@ K3 uses native unit and Simulator UI tests; those are not live publishing proof.
 
 Before Greg deploys: follow README's storage migration order, bind a distinct
 JOBS_BUCKET, restrict Actions R2 credentials to that bucket, set
-`PLAYBOOK_PUBLIC_ORIGIN=https://playbook-generator.pages.dev` as a GitHub
+`PLAYBOOK_PUBLIC_ORIGIN=https://playbook.greenwichpremierflagfootball.org` as a GitHub
 repository variable, and supply the deployment account ID. Preserve existing
 account/auth data and SESSION_SECRET. Test a real manager publish plus member,
 foreign-Team and coaches-only reads after deployment. No push/deploy or new GSS

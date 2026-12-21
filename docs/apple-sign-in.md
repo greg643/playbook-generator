@@ -31,15 +31,16 @@ shows an error rather than falling back to password login.
 
 1. In Apple Developer → Certificates, Identifiers & Profiles → Services IDs,
    edit the existing GSS web Services ID's Sign in with Apple configuration.
-   Add `playbook-generator.pages.dev` to domains and register the exact return URL:
-   `https://playbook-generator.pages.dev/api/auth/apple/callback`.
-   Keep every existing GSS domain and return URL. Follow Apple's current web
+   Add `playbook.greenwichpremierflagfootball.org` to domains and register the exact return URL:
+   `https://playbook.greenwichpremierflagfootball.org/api/auth/apple/callback`.
+   Keep every existing GSS domain and return URL, including the old
+   `https://playbook-generator.pages.dev/api/auth/apple/callback`. Follow Apple's current web
    configuration instructions before enabling the flag.
 2. Set these **production** Pages variables/secrets, preserving existing bindings:
 
    | Name | Value |
    | --- | --- |
-   | `PUBLIC_ORIGIN` | `https://playbook-generator.pages.dev` (no trailing slash) |
+   | `PUBLIC_ORIGIN` | `https://playbook.greenwichpremierflagfootball.org` (no trailing slash) |
    | `APPLE_SERVICES_ID` | `com.greenwichsports.gss.web` |
    | `APPLE_TEAM_ID` | Existing GSS Apple Developer Team ID |
    | `APPLE_KEY_ID` | ID of the Sign in with Apple key authorized for GSS |

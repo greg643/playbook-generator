@@ -23,7 +23,7 @@ account, and job results are owner-checked.
 - **Offense Wristband** — Cut-and-laminate cards, automatically paginated every 8 plays
 - **Defense Wristband** — Cut-and-laminate defense reference cards
 
-## Greenwich Premier brand and planned address
+## Greenwich Premier brand and website address
 
 The website uses **Greenwich Premier Flag Football Playbook**. The GPF logo, self-hosted Barlow
 Condensed heading font, and black/lime palette in `dashboard/brand/` match the
@@ -32,10 +32,30 @@ and `barlow-condensed-latin-800.ttf`). The font's SIL license is included.
 These are presentation assets only: account IDs, Apple identifiers, storage,
 Team API contracts, play drawings, and PDF geometry are not renamed or migrated.
 
-Greg approved **https://playbook.greenwichpremierflagfootball.org** as the future
-website address. This branding change does **not** activate that hostname.
-The existing `https://playbook-generator.pages.dev` address remains in use.
-Greg owns the production deploy and domain cutover.
+The website address is **https://playbook.greenwichpremierflagfootball.org**.
+The existing `https://playbook-generator.pages.dev` host remains available for
+native app API requests and in-flight renderer callbacks. Do not redirect its
+`/api/*` routes. Greg authorized the production origin switch on December 20.
+
+### Origin switch — December 20, 2026
+
+- The Pages custom domain is active. Greg confirmed the new domain and callback
+  are saved in the existing Apple Services ID, `com.greenwichsports.gss.web`.
+- Pages `PUBLIC_ORIGIN` and GitHub `PLAYBOOK_PUBLIC_ORIGIN` now both point to
+  `https://playbook.greenwichpremierflagfootball.org`. The full Cloudflare
+  deployment configuration was compared before and after: no other variables,
+  secrets, storage bindings, services, or preview settings changed.
+- [Production deployment](https://github.com/greg643/playbook-generator/actions/runs/50723810024)
+  successfully redeployed revision `169e712` with the new origin. All 218 web
+  tests passed. Live checks confirmed HTTPS/branding, `apple: true`, an Apple
+  authorization redirect with the existing Services ID and new callback URL,
+  and unauthenticated API denial without redirects on both hosts.
+- Real Apple sign-in and saved-book/print/publication acceptance on the new
+  hostname still require Greg. Browser-page redirects remain deferred until
+  that acceptance; the old host no longer starts Apple sign-in. Cookies are
+  hostname-specific, so coaches must sign in again on the new website.
+- Rollback: restore both origin variables to `https://playbook-generator.pages.dev`
+  and redeploy. Do not rotate keys or migrate account data.
 
 ### Cutover progress — December 17, 2026
 
@@ -356,7 +376,7 @@ This service is for transactional messages only, not marketing email.
   deployment; the token needs Pages deployment and Workers Scripts edit access
 
 GitHub repository variable `PLAYBOOK_PUBLIC_ORIGIN` must be
-`https://playbook-generator.pages.dev` (HTTPS origin, no trailing slash or path).
+`https://playbook.greenwichpremierflagfootball.org` (HTTPS origin, no trailing slash or path).
 Publication jobs check it before rendering; ordinary PDF generation does not
 require it. A render result alone is not an acknowledgement of app publication.
 
